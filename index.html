@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta de Amor Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 50%, #ffd6e8 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Floating Hearts Animation */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 182, 193, 0.6);
+            font-size: 20px;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .heart svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 10px;
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+            box-shadow: 0 8px 32px rgba(255, 182, 193, 0.3);
+        }
+
+        .nav-btn {
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff9eb5, #ff6b9d);
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.4);
+        }
+
+        /* Sections */
+        .section {
+            min-height: 100vh;
+            padding: 80px 20px 100px;
+            display: none;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Love Letter Section */
+        .letter-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(255, 182, 193, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .letter-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 182, 193, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .letter-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #d63384;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .letter-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #6c5ce7;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #d63384;
+            text-align: right;
+            margin-top: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Love Counter Section */
+        .counter-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px 25px;
+            box-shadow: 0 20px 60px rgba(255, 182, 193, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .counter-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 182, 193, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        .counter-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #d63384;
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .counter-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            line-height: 1.6;
+            color: #d63384;
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+            font-weight: 600;
+        }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .counter-item {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            padding: 20px 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(255, 182, 193, 0.2);
+            border: 2px solid rgba(255, 158, 181, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .counter-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255, 182, 193, 0.3);
+            border-color: rgba(255, 158, 181, 0.5);
+        }
+
+        .counter-number {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #d63384;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 4px rgba(214, 51, 132, 0.2);
+        }
+
+        .counter-label {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            color: #6c5ce7;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .start-date {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            color: #ff6b9d;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Photo Album Section */
+        .album-container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .album-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #d63384;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .photo-carousel {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(255, 182, 193, 0.4);
+        }
+
+        .photo-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff9eb5, #ff6b9d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        .photo-slide.active {
+            opacity: 1;
+        }
+
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .carousel-btn {
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff9eb5, #ff6b9d);
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.4);
+        }
+
+        .photo-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 107, 157, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background: #ff6b9d;
+            transform: scale(1.2);
+        }
+
+        /* Floating Music Player */
+        .floating-player {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 380px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 40px rgba(255, 182, 193, 0.3);
+            z-index: 99;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .floating-player:hover {
+            background: rgba(255, 255, 255, 0.6);
+            transform: translateX(-50%) translateY(-2px);
+            box-shadow: 0 15px 50px rgba(255, 182, 193, 0.4);
+        }
+
+        .player-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .album-art {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff9eb5, #ff6b9d);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cd-icon {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .cd-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .cd-icon::before {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            z-index: 2;
+            box-shadow: 0 0 5px rgba(0,0,0,0.3);
+        }
+
+        .cd-icon.spinning {
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .song-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .song-title {
+            font-size: 0.95rem;
+            color: #d63384;
+            font-weight: 500;
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .song-artist {
+            color: #6c5ce7;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .control-btn {
+            width: 35px;
+            height: 35px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 158, 181, 0.2);
+            color: #ff6b9d;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .control-btn.play-pause {
+            width: 45px;
+            height: 45px;
+            font-size: 18px;
+            background: linear-gradient(135deg, #ff9eb5, #ff6b9d);
+            color: white;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.1);
+            background: rgba(255, 158, 181, 0.3);
+        }
+
+        .control-btn.play-pause:hover {
+            background: linear-gradient(135deg, #ff8fa3, #ff5a8a);
+        }
+
+        .progress-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgba(255, 107, 157, 0.2);
+            border-radius: 0 0 20px 20px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #ff9eb5, #ff6b9d);
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        /* Music Player Section - Now just shows expanded view */
+        .player-container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .player-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #d63384;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .music-player {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(255, 182, 193, 0.3);
+            text-align: center;
+        }
+
+        .expanded-album-art {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #ff9eb5, #ff6b9d);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: white;
+            margin: 0 auto 30px;
+            box-shadow: 0 15px 35px rgba(255, 107, 157, 0.3);
+        }
+
+        .expanded-song-info {
+            margin-bottom: 30px;
+        }
+
+        .expanded-song-title {
+            font-size: 1.5rem;
+            color: #d63384;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .expanded-song-artist {
+            color: #6c5ce7;
+            font-size: 1.1rem;
+        }
+
+        .expanded-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .expanded-control-btn {
+            width: 60px;
+            height: 60px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 158, 181, 0.2);
+            color: #ff6b9d;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .expanded-control-btn.play-pause {
+            width: 80px;
+            height: 80px;
+            font-size: 30px;
+            background: linear-gradient(135deg, #ff9eb5, #ff6b9d);
+            color: white;
+        }
+
+        .expanded-control-btn:hover {
+            transform: scale(1.1);
+            background: rgba(255, 158, 181, 0.3);
+        }
+
+        .expanded-control-btn.play-pause:hover {
+            background: linear-gradient(135deg, #ff8fa3, #ff5a8a);
+        }
+
+        .expanded-progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 107, 157, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .expanded-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #ff9eb5, #ff6b9d);
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        .time-info {
+            display: flex;
+            justify-content: space-between;
+            color: #6c5ce7;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .section {
+                padding: 60px 15px 100px;
+            }
+            
+            .letter-container, .album-container, .player-container, .counter-container {
+                max-width: 100%;
+            }
+            
+            .letter-container, .counter-container {
+                padding: 30px 20px;
+            }
+            
+            .letter-title, .album-title, .player-title, .counter-title {
+                font-size: 2rem;
+            }
+            
+            .letter-text {
+                font-size: 1.1rem;
+            }
+            
+            .counter-number {
+                font-size: 2rem;
+            }
+            
+            .counter-label {
+                font-size: 0.8rem;
+            }
+            
+            .counter-grid {
+                gap: 10px;
+            }
+            
+            .counter-item {
+                padding: 15px 10px;
+            }
+        }
+
+
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+
+
+    <!-- Love Letter and Album Section -->
+    <section class="section active" id="letter">
+        <!-- Photo Album first -->
+        <div class="album-container">
+            <h1 class="album-title">Nossas Memórias</h1>
+            <div class="photo-carousel">
+                <!-- As fotos serão carregadas dinamicamente pelo JavaScript -->
+            </div>
+            <div class="carousel-controls">
+                <button class="carousel-btn" onclick="previousPhoto()">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                    </svg>
+                </button>
+                <button class="carousel-btn" onclick="nextPhoto()">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="photo-indicators">
+                <!-- Os indicadores serão criados dinamicamente pelo JavaScript -->
+            </div>
+        </div>
+
+        <!-- Love Letter after photos -->
+        <div class="letter-container" style="margin-top: 40px;">
+            <h2 class="letter-title">Minha Carta de Amor</h2>
+            <div class="letter-text">
+                Meu amor,<br><br>
+                
+                Cada dia ao seu lado é como um sonho que se torna realidade. Você ilumina minha vida com seu sorriso e aquece meu coração com seu amor.<br><br>
+                
+                Neste cantinho digital, criei um espaço especial para celebrar nosso amor e guardar nossas memórias mais preciosas.<br><br>
+                
+                Você é minha inspiração, minha alegria e meu futuro. Te amo mais a cada dia que passa.
+            </div>
+            <div class="signature">Com todo meu amor <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="display: inline; vertical-align: middle;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+        </div>
+
+        <!-- Love Counter after letter -->
+        <div class="counter-container" style="margin-top: 40px;">
+            <h2 class="counter-title">Nosso Tempo Juntos</h2>
+            <div class="counter-grid">
+                <div class="counter-item">
+                    <div class="counter-number" id="days">0</div>
+                    <div class="counter-label">Dias</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-number" id="hours">0</div>
+                    <div class="counter-label">Horas</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-number" id="minutes">0</div>
+                    <div class="counter-label">Minutos</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-number" id="seconds">0</div>
+                    <div class="counter-label">Segundos</div>
+                </div>
+            </div>
+            <div class="start-date">Desde 01/01/2024 💕</div>
+        </div>
+    </section>
+
+    <!-- Audio Element -->
+    <audio id="audioPlayer" preload="auto" loop>
+        <source src="music/music.mp3" type="audio/mpeg">
+        Seu navegador não suporta o elemento de áudio.
+    </audio>
+
+    <!-- Floating Music Player -->
+    <div class="floating-player" id="floatingPlayer">
+        <div class="player-content">
+            <div class="album-art">
+                <div class="cd-icon" id="cdIcon">
+                    <img id="albumImage" src="imagens/music.jpg" alt="Album Art" onerror="this.style.display='none'; this.parentElement.innerHTML='<svg viewBox=&quot;0 0 24 24&quot; width=&quot;24&quot; height=&quot;24&quot; fill=&quot;currentColor&quot;><circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot; fill=&quot;currentColor&quot; opacity=&quot;0.8&quot;/><circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;7&quot; fill=&quot;none&quot; stroke=&quot;rgba(255,255,255,0.3)&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;4&quot; fill=&quot;none&quot; stroke=&quot;rgba(255,255,255,0.3)&quot; stroke-width=&quot;0.5&quot;/><circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;1.5&quot; fill=&quot;rgba(255,255,255,0.6)&quot;/></svg>';">
+                </div>
+            </div>
+            <div class="song-info">
+                <div class="song-title">A Thousand Years</div>
+                <div class="song-artist">Para você <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" style="display: inline; vertical-align: middle;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+            </div>
+            <div class="player-controls">
+                <button class="control-btn" onclick="previousSong()">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                        <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                    </svg>
+                </button>
+                <button class="control-btn play-pause" onclick="togglePlay()" id="floatingPlayBtn">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                </button>
+                <button class="control-btn" onclick="nextSong()">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                        <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="progress-container">
+            <div class="progress" id="floatingProgress"></div>
+        </div>
+    </div>
+
+
+
+
+
+    <script>
+        // Floating Hearts Animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.getElementById('floatingHearts').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        // Create hearts periodically
+        setInterval(createHeart, 2000);
+
+        // Photo Carousel - Busca automática na pasta "imagens"
+        // O código tentará carregar fotos seguindo o padrão: foto1.jpg, foto2.jpg, etc.
+        // Formatos suportados: jpg, jpeg, png, gif, webp, bmp
+        const imageFormats = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp'];
+        let photoUrls = [];
+        let currentPhoto = 0;
+        let totalPhotos = 0;
+
+        // Função para detectar fotos na pasta imagens
+        async function detectPhotos() {
+            const detectedPhotos = [];
+            let photoIndex = 1;
+            let consecutiveFailures = 0;
+            
+            while (consecutiveFailures < 3) { // Para após 3 falhas consecutivas
+                let photoFound = false;
+                
+                // Tenta cada formato de imagem
+                for (const format of imageFormats) {
+                    const photoPath = `imagens/foto${photoIndex}.${format}`;
+                    
+                    try {
+                        const exists = await checkImageExists(photoPath);
+                        if (exists) {
+                            detectedPhotos.push(photoPath);
+                            photoFound = true;
+                            consecutiveFailures = 0;
+                            break; // Encontrou a foto, para de tentar outros formatos
+                        }
+                    } catch (error) {
+                        // Continua tentando outros formatos
+                    }
+                }
+                
+                if (!photoFound) {
+                    consecutiveFailures++;
+                }
+                
+                photoIndex++;
+            }
+            
+            return detectedPhotos;
+        }
+
+        // Função para verificar se uma imagem existe
+        function checkImageExists(src) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => resolve(true);
+                img.onerror = () => resolve(false);
+                img.src = src;
+            });
+        }
+
+        async function createPhotoSlides() {
+            // Detectar fotos automaticamente
+            photoUrls = await detectPhotos();
+            totalPhotos = photoUrls.length;
+            
+            const carousel = document.querySelector('.photo-carousel');
+            const indicators = document.querySelector('.photo-indicators');
+            
+            // Limpar slides existentes
+            carousel.innerHTML = '';
+            indicators.innerHTML = '';
+            
+            // Se não encontrou fotos, mostrar mensagem
+            if (totalPhotos === 0) {
+                const noPhotosSlide = document.createElement('div');
+                noPhotosSlide.className = 'photo-slide active';
+                noPhotosSlide.style.cssText = `
+                    background: linear-gradient(135deg, #ff9eb5, #ff6b9d);
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    color: white;
+                    text-align: center;
+                    padding: 20px;
+                `;
+                noPhotosSlide.innerHTML = `
+                    <svg viewBox="0 0 24 24" width="60" height="60" fill="currentColor" style="margin-bottom: 15px;">
+                        <path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+                    </svg>
+                    <div style="font-size: 1.2rem; margin-bottom: 10px;">Nenhuma foto encontrada</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">Adicione fotos na pasta "imagens" com nomes: foto1.jpg, foto2.png, etc.</div>
+                `;
+                carousel.appendChild(noPhotosSlide);
+                return;
+            }
+            
+            // Criar slides para cada foto
+            photoUrls.forEach((url, index) => {
+                // Criar slide
+                const slide = document.createElement('div');
+                slide.className = `photo-slide ${index === 0 ? 'active' : ''}`;
+                
+                const img = document.createElement('img');
+                img.src = url;
+                img.alt = `Foto ${index + 1}`;
+                img.style.cssText = `
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    border-radius: 20px;
+                `;
+                
+                // Fallback se a imagem não carregar
+                img.onerror = function() {
+                    this.style.display = 'none';
+                    const fallback = document.createElement('div');
+                    fallback.style.cssText = `
+                        width: 100%;
+                        height: 100%;
+                        background: linear-gradient(135deg, #ff9eb5, #ff6b9d);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 4rem;
+                        color: white;
+                        border-radius: 20px;
+                    `;
+                    fallback.innerHTML = `📷`;
+                    slide.appendChild(fallback);
+                };
+                
+                slide.appendChild(img);
+                carousel.appendChild(slide);
+                
+                // Criar indicador
+                const indicator = document.createElement('div');
+                indicator.className = `indicator ${index === 0 ? 'active' : ''}`;
+                indicator.onclick = () => goToPhoto(index);
+                indicators.appendChild(indicator);
+            });
+        }
+
+        function showPhoto(index) {
+            if (totalPhotos === 0) return;
+            
+            document.querySelectorAll('.photo-slide').forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            
+            document.querySelectorAll('.indicator').forEach((indicator, i) => {
+                indicator.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextPhoto() {
+            if (totalPhotos === 0) return;
+            currentPhoto = (currentPhoto + 1) % totalPhotos;
+            showPhoto(currentPhoto);
+        }
+
+        function previousPhoto() {
+            if (totalPhotos === 0) return;
+            currentPhoto = (currentPhoto - 1 + totalPhotos) % totalPhotos;
+            showPhoto(currentPhoto);
+        }
+
+        function goToPhoto(index) {
+            if (totalPhotos === 0) return;
+            currentPhoto = index;
+            showPhoto(currentPhoto);
+        }
+
+        // Auto-advance carousel (só se tiver fotos)
+        setInterval(() => {
+            if (totalPhotos > 0) {
+                nextPhoto();
+            }
+        }, 4000);
+
+        // Music Player - Agora funcional com áudio real
+        const audioPlayer = document.getElementById('audioPlayer');
+        const cdIcon = document.getElementById('cdIcon');
+        let isPlaying = false;
+        let musicLoaded = false;
+
+        // Event listeners para o áudio
+        audioPlayer.addEventListener('loadeddata', () => {
+            musicLoaded = true;
+            console.log('Música carregada com sucesso');
+            // Tentar autoplay após carregar
+            tryAutoplay();
+        });
+
+        audioPlayer.addEventListener('canplaythrough', () => {
+            musicLoaded = true;
+            // Tentar autoplay quando estiver pronto para tocar
+            tryAutoplay();
+        });
+
+        audioPlayer.addEventListener('play', () => {
+            isPlaying = true;
+            updatePlayButton();
+            cdIcon.classList.add('spinning');
+        });
+
+        audioPlayer.addEventListener('pause', () => {
+            isPlaying = false;
+            updatePlayButton();
+            cdIcon.classList.remove('spinning');
+        });
+
+        audioPlayer.addEventListener('timeupdate', () => {
+            updateProgress();
+        });
+
+        audioPlayer.addEventListener('ended', () => {
+            // A música está em loop, então isso não deve acontecer
+            audioPlayer.currentTime = 0;
+            audioPlayer.play();
+        });
+
+        audioPlayer.addEventListener('error', (e) => {
+            console.log('Erro ao carregar música:', e);
+            musicLoaded = false;
+            // Mostrar que não há música disponível
+            document.querySelector('.song-title').textContent = 'Música não encontrada';
+            document.querySelector('.song-artist').textContent = 'Adicione music.mp3 na pasta music';
+        });
+
+        function tryAutoplay() {
+            if (musicLoaded && !isPlaying) {
+                audioPlayer.play().then(() => {
+                    console.log('Autoplay iniciado com sucesso');
+                }).catch((error) => {
+                    console.log('Autoplay bloqueado pelo navegador:', error);
+                    // Não é um erro crítico, usuário pode clicar para tocar
+                });
+            }
+        }
+
+        // Estratégias múltiplas para autoplay
+        let autoplayAttempts = 0;
+        const maxAutoplayAttempts = 10;
+
+        function aggressiveAutoplay() {
+            if (autoplayAttempts >= maxAutoplayAttempts || isPlaying) return;
+            
+            autoplayAttempts++;
+            console.log(`Tentativa de autoplay ${autoplayAttempts}/${maxAutoplayAttempts}`);
+            
+            if (musicLoaded) {
+                // Tentar com volume baixo primeiro
+                audioPlayer.volume = 0.1;
+                audioPlayer.muted = false;
+                
+                audioPlayer.play().then(() => {
+                    console.log('✅ Autoplay funcionou!');
+                    // Aumentar volume gradualmente
+                    setTimeout(() => {
+                        audioPlayer.volume = 0.5;
+                    }, 1000);
+                }).catch((error) => {
+                    console.log(`❌ Tentativa ${autoplayAttempts} falhou:`, error.message);
+                    
+                    // Tentar novamente em 2 segundos
+                    if (autoplayAttempts < maxAutoplayAttempts) {
+                        setTimeout(aggressiveAutoplay, 2000);
+                    }
+                });
+            } else {
+                // Se música não carregou, tentar novamente
+                setTimeout(aggressiveAutoplay, 1000);
+            }
+        }
+
+        // Tentar reproduzir automaticamente quando a página carregar
+        document.addEventListener('DOMContentLoaded', () => {
+            createPhotoSlides();
+            
+            // Carregar a música
+            audioPlayer.load();
+            
+            // Começar tentativas agressivas de autoplay
+            setTimeout(aggressiveAutoplay, 500);
+        });
+
+        // Autoplay em qualquer interação do usuário
+        const userInteractionEvents = ['click', 'touchstart', 'touchend', 'mousedown', 'keydown', 'scroll'];
+        
+        function handleUserInteraction() {
+            if (musicLoaded && !isPlaying) {
+                console.log('🎵 Tentando autoplay após interação do usuário');
+                audioPlayer.volume = 0.5;
+                audioPlayer.play().catch(console.log);
+            }
+        }
+
+        userInteractionEvents.forEach(event => {
+            document.addEventListener(event, handleUserInteraction, { once: true, passive: true });
+        });
+
+        // Tentar autoplay quando a página ficar visível
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && musicLoaded && !isPlaying) {
+                setTimeout(() => {
+                    audioPlayer.play().catch(console.log);
+                }, 100);
+            }
+        });
+
+        // Tentar autoplay quando a janela ganhar foco
+        window.addEventListener('focus', () => {
+            if (musicLoaded && !isPlaying) {
+                setTimeout(() => {
+                    audioPlayer.play().catch(console.log);
+                }, 100);
+            }
+        });
+
+        // Autoplay quando o mouse entrar na página
+        document.addEventListener('mouseenter', () => {
+            if (musicLoaded && !isPlaying) {
+                audioPlayer.play().catch(console.log);
+            }
+        }, { once: true });
+
+        // Tentar autoplay periodicamente (mas com limite)
+        let periodicAttempts = 0;
+        const periodicAutoplay = setInterval(() => {
+            if (periodicAttempts >= 5 || isPlaying) {
+                clearInterval(periodicAutoplay);
+                return;
+            }
+            
+            if (musicLoaded && !isPlaying) {
+                periodicAttempts++;
+                console.log(`🔄 Tentativa periódica ${periodicAttempts}/5`);
+                audioPlayer.play().catch(console.log);
+            }
+        }, 5000);
+
+        function togglePlay() {
+            if (!musicLoaded) {
+                console.log('Música ainda não carregou');
+                return;
+            }
+            
+            if (isPlaying) {
+                audioPlayer.pause();
+            } else {
+                audioPlayer.play().catch((error) => {
+                    console.log('Erro ao reproduzir:', error);
+                });
+            }
+        }
+
+        function updatePlayButton() {
+            const floatingPlayBtn = document.getElementById('floatingPlayBtn');
+            
+            if (isPlaying) {
+                floatingPlayBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+            } else {
+                floatingPlayBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+            }
+        }
+
+        function updateProgress() {
+            const floatingProgress = document.getElementById('floatingProgress');
+            
+            if (audioPlayer.duration) {
+                const percentage = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+                floatingProgress.style.width = percentage + '%';
+            }
+        }
+
+        function previousSong() {
+            audioPlayer.currentTime = 0;
+        }
+
+        function nextSong() {
+            audioPlayer.currentTime = 0;
+        }
+
+        // Touch gestures for mobile
+        let startX = 0;
+        let startY = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            if (!startX || !startY) return;
+            
+            const endX = e.changedTouches[0].clientX;
+            const endY = e.changedTouches[0].clientY;
+            
+            const diffX = startX - endX;
+            const diffY = startY - endY;
+            
+            // Handle horizontal swipes for photo carousel
+            if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+                if (diffX > 0) {
+                    nextPhoto();
+                } else {
+                    previousPhoto();
+                }
+            }
+            
+            startX = 0;
+            startY = 0;
+        });
+
+        // Love Counter
+        const startDate = new Date('2024-01-01T00:00:00'); // Data de início do namoro
+
+        function updateCounter() {
+            const now = new Date();
+            const timeDiff = now - startDate;
+            
+            const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeDiff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        // Update counter every second
+        updateCounter();
+        setInterval(updateCounter, 1000);
+
+        // Inicialização já está no event listener do music player acima
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9890344b33d92755',t:'MTc1OTUzMzk4NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
